@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diventa Farmacia Partner — Calvizie.net</title>
+<meta name="description" content="Ricevi richieste qualificate per preparazioni galeniche tricologiche. Partnership per farmacie con Calvizie.net, la community verticale sui capelli dal 1999.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0B4A39;
+  --verde-scuro:#062E24;
+  --verde-vivo:#127A5D;
+  --ambra:#C97F2B;
+  --ambra-viva:#E9B36A;
+  --ambra-fondo:#F6EBDA;
+  --fondo:#F7F5EF;
+  --bianco:#FFFFFF;
+  --inchiostro:#141C18;
+  --grigio:#57635C;
+  --linea:#DFDCD0;
+  --linea-scura:rgba(255,255,255,.14);
+  --r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;background:var(--fondo);color:var(--inchiostro);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+section{padding:96px 0}
+a{color:inherit}
+
+/* etichetta da laboratorio: eyebrow firma */
+.etichetta{display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ambra);margin-bottom:18px}
+.etichetta::before{content:"";width:26px;height:1px;background:var(--ambra)}
+.etichetta.chiara{color:var(--ambra-viva)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ambra);color:#fff;font-weight:600;font-size:16px;padding:16px 30px;border-radius:8px;text-decoration:none;border:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(201,127,43,.35)}
+.btn:focus-visible{outline:3px solid var(--ambra-viva);outline-offset:3px}
+.btn .fr{transition:transform .18s ease}
+.btn:hover .fr{transform:translateX(3px)}
+.btn.scuro{background:var(--verde)}
+.btn.scuro:hover{box-shadow:0 10px 28px rgba(11,74,57,.35)}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.45);box-shadow:none}
+.btn.ghost:hover{border-color:#fff;box-shadow:none}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .btn,.btn .fr,.query-track{transition:none;animation:none !important}
+}
+
+/* ============ NAV ============ */
+nav{position:sticky;top:0;z-index:50;background:rgba(247,245,239,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.navin{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--verde)}
+.logo span{color:var(--ambra)}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{font-size:14.5px;font-weight:500;text-decoration:none;color:var(--grigio)}
+.navlinks a:hover{color:var(--verde)}
+.navcta{font-size:14px !important;padding:10px 20px !important}
+@media(max-width:860px){.navlinks a:not(.btn){display:none}}
+
+/* ============ HERO ============ */
+.hero{background:var(--verde);color:#fff;padding:104px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"℞";position:absolute;font-family:'Fraunces',serif;font-size:520px;line-height:.8;right:-70px;top:-40px;color:rgba(255,255,255,.045);pointer-events:none}
+.hero h1{font-size:clamp(38px,5.2vw,64px);max-width:860px;margin-bottom:26px}
+.hero h1 em{font-style:italic;color:var(--ambra-viva)}
+.hero .sub{font-size:20px;max-width:660px;color:rgba(255,255,255,.82);margin-bottom:40px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.hero .fiducia{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.08em;color:rgba(255,255,255,.55);padding-bottom:64px}
+
+/* nastro query reali */
+.nastro{background:var(--verde-scuro);border-top:1px solid var(--linea-scura);padding:18px 0;overflow:hidden;position:relative}
+.nastro .lbl{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;background:var(--verde-scuro);z-index:2;padding:0 18px 0 28px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambra-viva);white-space:nowrap;box-shadow:20px 0 20px var(--verde-scuro)}
+.query-track{display:flex;gap:14px;width:max-content;animation:scorri 38s linear infinite}
+.nastro:hover .query-track{animation-play-state:paused}
+.query{font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:rgba(255,255,255,.75);border:1px solid var(--linea-scura);border-radius:100px;padding:8px 18px;white-space:nowrap}
+.query::before{content:"🔍 ";opacity:.6}
+@keyframes scorri{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============ PROBLEMA ============ */
+.problema h2{font-size:clamp(30px,3.8vw,44px);max-width:760px;margin-bottom:18px}
+.problema .sub{color:var(--grigio);max-width:700px;margin-bottom:54px;font-size:18.5px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.pannello{border-radius:var(--r);padding:36px 32px}
+.pannello.male{background:var(--bianco);border:1px solid var(--linea)}
+.pannello.bene{background:var(--verde);color:#fff}
+.pannello h3{font-size:22px;margin-bottom:20px}
+.pannello.bene h3{color:var(--ambra-viva)}
+.pannello ul{list-style:none}
+.pannello li{padding:9px 0 9px 30px;position:relative;font-size:15.5px;border-top:1px dashed var(--linea)}
+.pannello.male li{color:var(--grigio)}
+.pannello.male li::before{content:"✕";position:absolute;left:2px;color:#B4543A;font-weight:700}
+.pannello.bene li{border-top:1px dashed var(--linea-scura);color:rgba(255,255,255,.85)}
+.pannello.bene li::before{content:"✓";position:absolute;left:2px;color:var(--ambra-viva);font-weight:700}
+.ponte{margin-top:34px;font-family:'Fraunces',serif;font-size:22px;font-style:italic;color:var(--verde);max-width:760px}
+
+/* ============ CHI SIAMO / ECOSISTEMA ============ */
+.chi{background:var(--bianco);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.chi h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:18px;max-width:740px}
+.chi .sub{color:var(--grigio);max-width:720px;font-size:18.5px;margin-bottom:56px}
+.eco{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:64px}
+.brand{border:1px solid var(--linea);border-radius:var(--r);padding:28px 26px;background:var(--fondo);transition:transform .2s ease,box-shadow .2s ease}
+.brand:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,74,57,.08)}
+.brand .cat{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambra);display:block;margin-bottom:10px}
+.brand h3{font-size:19px;margin-bottom:8px;color:var(--verde)}
+.brand p{font-size:14.5px;color:var(--grigio)}
+.numeri{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.num{padding:38px 26px;border-right:1px solid var(--linea)}
+.num:last-child{border-right:none}
+.num .v{font-family:'Fraunces',serif;font-size:46px;font-weight:700;color:var(--verde);display:block;line-height:1}
+.num .v small{font-size:24px}
+.num .l{font-size:13.5px;color:var(--grigio);display:block;margin-top:10px}
+.chiusa{margin-top:44px;font-size:18px;max-width:760px}
+.chiusa strong{color:var(--verde)}
+
+/* ============ TRE PILASTRI ============ */
+.pilastri h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:18px;max-width:820px}
+.pilastri .sub{color:var(--grigio);max-width:700px;font-size:18.5px;margin-bottom:56px}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;background:var(--bianco)}
+.pil{padding:40px 34px;border-right:1px solid var(--linea)}
+.pil:last-child{border-right:none}
+.pil .n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ambra);letter-spacing:.1em;display:block;margin-bottom:16px}
+.pil h3{font-size:22px;margin-bottom:12px;color:var(--verde)}
+.pil p{font-size:15.5px;color:var(--grigio)}
+
+/* ============ VANTAGGI ============ */
+.vantaggi{background:var(--verde-scuro);color:#fff}
+.vantaggi h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:18px;max-width:760px}
+.vantaggi .sub{color:rgba(255,255,255,.72);max-width:700px;font-size:18.5px;margin-bottom:56px}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vcard{background:rgba(255,255,255,.05);border:1px solid var(--linea-scura);border-radius:var(--r);padding:30px 28px}
+.vcard h3{font-size:19px;margin-bottom:10px;color:var(--ambra-viva)}
+.vcard p{font-size:15px;color:rgba(255,255,255,.75)}
+
+/* ============ FLUSSO ============ */
+.flusso h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:18px;max-width:760px}
+.flusso .sub{color:var(--grigio);max-width:700px;font-size:18.5px;margin-bottom:60px}
+.timeline{position:relative;max-width:820px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:29px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--ambra),var(--verde))}
+.passo{display:flex;gap:30px;padding:22px 0;position:relative}
+.passo .dot{flex:0 0 60px;height:60px;border-radius:50%;background:var(--bianco);border:2px solid var(--ambra);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--verde);z-index:1}
+.passo:last-child .dot{background:var(--verde);border-color:var(--verde);color:#fff}
+.passo .tx h3{font-size:19px;margin-bottom:5px;color:var(--verde)}
+.passo .tx p{font-size:15.5px;color:var(--grigio);max-width:600px}
+.flusso .promessa{text-align:center;margin-top:52px;font-family:'Fraunces',serif;font-size:23px;font-style:italic;color:var(--verde)}
+
+/* ============ CALCOLATORE ============ */
+.calc{background:var(--bianco);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.calc h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:18px;max-width:800px}
+.calc .sub{color:var(--grigio);max-width:720px;font-size:18.5px;margin-bottom:48px}
+.foglio{border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;box-shadow:0 24px 60px rgba(11,74,57,.08);background:var(--fondo)}
+.foglio-testa{background:var(--verde);color:#fff;padding:20px 34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.foglio-testa .t{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.preset{display:flex;gap:8px}
+.preset button{font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:8px 16px;border-radius:100px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;transition:background .15s,border-color .15s}
+.preset button:hover{border-color:#fff}
+.preset button.on{background:var(--ambra);border-color:var(--ambra)}
+.preset button:focus-visible{outline:2px solid var(--ambra-viva);outline-offset:2px}
+.foglio-corpo{display:grid;grid-template-columns:1.2fr 1fr}
+.controlli{padding:38px 34px;display:flex;flex-direction:column;gap:26px}
+.ctrl label{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:10px}
+.ctrl label output{font-family:'IBM Plex Mono',monospace;color:var(--verde);font-weight:600}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:var(--linea);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ambra);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ambra);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--verde);outline-offset:4px}
+.ctrl .hint{font-size:12.5px;color:var(--grigio);margin-top:6px}
+.risultato{background:var(--verde);color:#fff;padding:38px 34px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.ris-riga{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--linea-scura);padding-bottom:12px}
+.ris-riga .k{font-size:14px;color:rgba(255,255,255,.7)}
+.ris-riga .v{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600}
+.ris-tot .k{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambra-viva);display:block;margin-bottom:6px}
+.ris-tot .v{font-family:'Fraunces',serif;font-size:clamp(40px,4.5vw,56px);font-weight:700;line-height:1;color:var(--ambra-viva)}
+.ris-tot .nota{font-size:13px;color:rgba(255,255,255,.6);margin-top:10px}
+.calc .disclaimer{font-size:13.5px;color:var(--grigio);margin-top:20px;font-style:italic;max-width:860px}
+.calc .oltre{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.oltre .pi{border-left:3px solid var(--ambra);padding:4px 0 4px 16px;font-size:14px;color:var(--grigio)}
+.oltre .pi strong{display:block;color:var(--inchiostro);font-size:15px}
+
+/* ============ PIANI ============ */
+.piani h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:18px;max-width:820px}
+.piani .sub{color:var(--grigio);max-width:720px;font-size:18.5px;margin-bottom:56px}
+.griglia-piani{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:22px}
+.piano{background:var(--bianco);border:1px solid var(--linea);border-radius:var(--r);padding:32px 28px;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+.piano:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(11,74,57,.10)}
+.piano.top{border:2px solid var(--verde);position:relative}
+.piano.top::before{content:"CONSIGLIATO PER PARTIRE";position:absolute;top:-12px;left:26px;background:var(--verde);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;padding:5px 14px;border-radius:100px}
+.piano .step{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambra);margin-bottom:10px}
+.piano h3{font-size:21px;color:var(--verde);margin-bottom:4px}
+.piano .per{font-size:13.5px;color:var(--grigio);margin-bottom:18px;min-height:40px}
+.piano .prezzo{font-family:'Fraunces',serif;font-size:38px;font-weight:700;color:var(--inchiostro);line-height:1}
+.piano .prezzo small{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:500;color:var(--grigio)}
+.piano ul{list-style:none;margin:22px 0;flex:1}
+.piano li{font-size:14px;color:var(--grigio);padding:7px 0 7px 24px;position:relative;border-top:1px dashed var(--linea)}
+.piano li::before{content:"✓";position:absolute;left:0;color:var(--verde-vivo);font-weight:700}
+.piano li.plus{color:var(--ambra);font-weight:600}
+.piano li.plus::before{content:"＋";color:var(--ambra)}
+.piano .btn{justify-content:center;font-size:15px;padding:13px 20px}
+.griglia-progetti{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.progetto{background:var(--verde);color:#fff;border-radius:var(--r);padding:36px 32px;display:flex;flex-direction:column}
+.progetto.eco{background:var(--verde-scuro)}
+.progetto .step{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambra-viva);margin-bottom:10px}
+.progetto h3{font-size:23px;margin-bottom:6px}
+.progetto .per{font-size:14px;color:rgba(255,255,255,.65);margin-bottom:18px}
+.progetto .prezzo{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--ambra-viva)}
+.progetto .prezzo small{font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:500;color:rgba(255,255,255,.6)}
+.progetto ul{list-style:none;margin:20px 0;flex:1;columns:2;column-gap:26px}
+.progetto li{font-size:13.5px;color:rgba(255,255,255,.8);padding:6px 0 6px 20px;position:relative;break-inside:avoid}
+.progetto li::before{content:"✓";position:absolute;left:0;color:var(--ambra-viva)}
+.nota-condizioni{margin-top:26px;background:var(--ambra-fondo);border-radius:10px;padding:18px 24px;font-size:14.5px;color:#6B5231}
+.nota-condizioni strong{color:#4A3821}
+
+/* guida alla scelta */
+.guida{margin-top:60px}
+.guida h3{font-family:'Fraunces',serif;font-size:26px;color:var(--verde);margin-bottom:26px}
+.gtab{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.gitem{background:var(--bianco);border:1px solid var(--linea);border-radius:10px;padding:20px 18px}
+.gitem .q{font-size:14px;font-weight:700;margin-bottom:8px}
+.gitem .a{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ambra);letter-spacing:.06em}
+
+/* ============ CALL / CTA FINALE ============ */
+.finale{background:var(--verde);color:#fff;position:relative;overflow:hidden}
+.finale::after{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(233,179,106,.14),transparent 65%);right:-180px;bottom:-260px;pointer-events:none}
+.finale .fgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.finale h2{font-size:clamp(32px,4vw,50px);margin-bottom:20px}
+.finale h2 em{font-style:italic;color:var(--ambra-viva)}
+.finale p{color:rgba(255,255,255,.8);margin-bottom:34px;font-size:18px}
+.agenda{background:rgba(255,255,255,.05);border:1px solid var(--linea-scura);border-radius:var(--r);padding:30px 28px}
+.agenda .t{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambra-viva);margin-bottom:16px;display:block}
+.agenda ul{list-style:none}
+.agenda li{padding:8px 0 8px 26px;position:relative;font-size:14.5px;color:rgba(255,255,255,.82);border-top:1px dashed var(--linea-scura)}
+.agenda li::before{content:"→";position:absolute;left:0;color:var(--ambra-viva)}
+footer{background:var(--verde-scuro);color:rgba(255,255,255,.5);font-size:13px;padding:30px 0;text-align:center}
+
+@media(max-width:960px){
+  .due,.eco,.tre,.vgrid,.griglia-piani,.griglia-progetti,.finale .fgrid{grid-template-columns:1fr}
+  .tre .pil{border-right:none;border-bottom:1px solid var(--linea)}
+  .tre .pil:last-child{border-bottom:none}
+  .numeri{grid-template-columns:1fr 1fr}
+  .num:nth-child(2){border-right:none}
+  .num:nth-child(3),.num:nth-child(4){border-top:1px solid var(--linea)}
+  .foglio-corpo{grid-template-columns:1fr}
+  .calc .oltre{grid-template-columns:1fr 1fr}
+  .gtab{grid-template-columns:1fr 1fr}
+  .progetto ul{columns:1}
+  section{padding:68px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="wrap navin">
+    <a class="logo" href="#top">Calvizie<span>.net</span> <span style="color:var(--grigio);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:400;letter-spacing:.1em">FARMACIE</span></a>
+    <div class="navlinks">
+      <a href="#ecosistema">Chi siamo</a>
+      <a href="#flusso">Come funziona</a>
+      <a href="#calcolatore">Il valore</a>
+      <a href="#piani">I piani</a>
+      <a class="btn navcta" href="#call">Richiedi una call gratuita</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="etichetta chiara">Programma Farmacia Partner · Calvizie.net</span>
+    <h1>Il tuo laboratorio galenico lavora bene.<br><em>Ora facciamolo trovare da chi lo sta cercando.</em></h1>
+    <p class="sub">Ogni giorno migliaia di persone cercano preparazioni galeniche tricologiche, minoxidil personalizzato e una farmacia competente a cui affidarsi. Da oltre 20 anni intercettiamo questa domanda. Con la partnership, la indirizziamo verso di te.</p>
+    <div class="ctas">
+      <a class="btn" href="#call">Richiedi una call gratuita <span class="fr">→</span></a>
+      <a class="btn ghost" href="#piani">Scopri i piani di partnership</a>
+    </div>
+    <div class="fiducia">DAL 1999 · ~500.000 UTENTI UNICI/ANNO · 90.000+ REGISTRATI · 100.000+ SESSIONI/MESE</div>
+  </div>
+  <div class="nastro" aria-label="Ricerche reali degli utenti">
+    <div class="lbl">Cercano ora ↗</div>
+    <div class="query-track">
+      <span class="query">minoxidil galenico</span><span class="query">farmacia galenica capelli</span><span class="query">lozione anticaduta personalizzata</span><span class="query">minoxidil senza glicole</span><span class="query">galenico tricologico</span><span class="query">finasteride topica preparazione</span><span class="query">preparazione galenica tricologica</span><span class="query">farmacia specializzata tricologia</span><span class="query">prodotti post trapianto</span><span class="query">minoxidil galenico</span><span class="query">farmacia galenica capelli</span><span class="query">lozione anticaduta personalizzata</span><span class="query">minoxidil senza glicole</span><span class="query">galenico tricologico</span><span class="query">finasteride topica preparazione</span><span class="query">preparazione galenica tricologica</span><span class="query">farmacia specializzata tricologia</span><span class="query">prodotti post trapianto</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROBLEMA ============ -->
+<section class="problema">
+  <div class="wrap">
+    <span class="etichetta rv">Il problema, oggi</span>
+    <h2 class="rv">La domanda c'è. Ma finisce altrove.</h2>
+    <p class="sub rv">Molte farmacie galeniche lavorano benissimo in laboratorio, ma restano invisibili online. Il risultato: gli utenti che cercano esattamente ciò che sai preparare finiscono su portali generici, marketplace o competitor più visibili.</p>
+    <div class="due">
+      <div class="pannello male rv">
+        <h3>La situazione tipica di una farmacia galenica</h3>
+        <ul>
+          <li>Laboratorio valido, ma poca visibilità digitale</li>
+          <li>Sito poco orientato alla conversione</li>
+          <li>Nessuna pagina dedicata alla tricologia</li>
+          <li>Assenza dai portali verticali di settore</li>
+          <li>Richieste poco costanti e poco profilate</li>
+          <li>Difficoltà a valorizzare riordino e fidelizzazione</li>
+        </ul>
+      </div>
+      <div class="pannello bene rv">
+        <h3>Cosa cambia con Calvizie.net al tuo fianco</h3>
+        <ul>
+          <li>Presenza in un ecosistema verticale e storico</li>
+          <li>Richieste da utenti già informati e motivati</li>
+          <li>Posizionamento da farmacia specializzata, non generalista</li>
+          <li>Contenuti che raccontano la qualità del tuo laboratorio</li>
+          <li>Flusso tracciato: sai quanti contatti arrivano e da dove</li>
+          <li>Supporto anche su sito, campagne ed e-commerce</li>
+        </ul>
+      </div>
+    </div>
+    <p class="ponte rv">Calvizie.net è il ponte tra la domanda dell'utente e la farmacia specializzata.</p>
+  </div>
+</section>
+
+<!-- ============ CHI SIAMO / ECOSISTEMA ============ -->
+<section class="chi" id="ecosistema">
+  <div class="wrap">
+    <span class="etichetta rv">Chi siamo</span>
+    <h2 class="rv">Verticali da oltre 20 anni su una sola nicchia: i capelli.</h2>
+    <p class="sub rv">Calvizie.net nasce nel 1999. Oggi è un ecosistema completo che unisce informazione, community, e-commerce, brand proprietari e tecnologia per i professionisti del settore. Non un portale generalista: una filiera verticale che accompagna l'utente in ogni fase del suo percorso.</p>
+    <div class="eco">
+      <div class="brand rv"><span class="cat">Informazione</span><h3>Calvizie.net</h3><p>Il portale storico sulla caduta dei capelli: articoli, guide e contenuti educativi su alopecia, terapie, trapianto e salute del cuoio capelluto.</p></div>
+      <div class="brand rv"><span class="cat">Community</span><h3>Forum Ieson</h3><p>Una delle community italiane più longeve e attive su calvizie e terapie: esperienze reali, confronto tra utenti, fiducia costruita in anni.</p></div>
+      <div class="brand rv"><span class="cat">E-commerce</span><h3>HairShopEurope</h3><p>E-commerce specializzato in prodotti per capelli: cosmetici, fibre, integratori e soluzioni complementari, con clienti già in acquisto.</p></div>
+      <div class="brand rv"><span class="cat">Brand proprietari</span><h3>Kmax &amp; Vitaminity</h3><p>I nostri marchi cosmetici e nutraceutici dedicati alla salute dei capelli: prodotti pronti per rivendita, bundle e collaborazioni.</p></div>
+      <div class="brand rv"><span class="cat">Tecnologia</span><h3>TRION Lab</h3><p>La piattaforma digitale per medici, cliniche e centri tricologici: gestionali, automazioni e sistemi AI per il settore.</p></div>
+      <div class="brand rv"><span class="cat">Il punto chiave</span><h3>Un ecosistema, non un banner</h3><p>Non vendiamo solo visibilità: costruiamo un ecosistema. La farmacia partner entra in una filiera dove la domanda esiste già.</p></div>
+    </div>
+    <span class="etichetta rv">I nostri numeri</span>
+    <div class="numeri">
+      <div class="num rv"><span class="v" data-count="500" data-suffix="K+">0</span><span class="l">Utenti unici ogni anno su tutto l'ecosistema</span></div>
+      <div class="num rv"><span class="v" data-count="90" data-suffix="K+">0</span><span class="l">Utenti registrati nella community</span></div>
+      <div class="num rv"><span class="v" data-count="100" data-suffix="K+">0</span><span class="l">Sessioni ogni mese tra portale, forum e contenuti</span></div>
+      <div class="num rv"><span class="v" data-count="25" data-suffix="+">0</span><span class="l">Anni di autorevolezza verticale sul tema capelli</span></div>
+    </div>
+    <p class="chiusa rv">Questo significa che non parliamo di semplice visibilità. Parliamo di <strong>accesso a una domanda già esistente, già verticale e spesso già orientata verso una soluzione.</strong></p>
+  </div>
+</section>
+
+<!-- ============ TRE PILASTRI ============ -->
+<section class="pilastri">
+  <div class="wrap">
+    <span class="etichetta rv">Perché la tricologia</span>
+    <h2 class="rv">Il segmento più interessante per una farmacia galenica. Per tre ragioni.</h2>
+    <div class="tre rv">
+      <div class="pil"><span class="n">RAGIONE 01</span><h3>Domanda ricorrente</h3><p>I trattamenti tricologici non sono acquisti occasionali ma percorsi continuativi, che durano mesi o anni. Ogni paziente significa riordini periodici, prodotti complementari e consulenza continuativa.</p></div>
+      <div class="pil"><span class="n">RAGIONE 02</span><h3>Alta specializzazione</h3><p>Chi cerca un galenico tricologico non cerca "una farmacia": cerca una farmacia competente e affidabile. Essere percepiti come specialisti è una barriera competitiva verso le generaliste.</p></div>
+      <div class="pil"><span class="n">RAGIONE 03</span><h3>Valore nel tempo</h3><p>Il valore non è nel primo ordine, ma nella relazione: galenici, integratori, shampoo, cosmetici, prodotti post-trapianto. Un rapporto stabile che cresce anno dopo anno.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VANTAGGI ============ -->
+<section class="vantaggi">
+  <div class="wrap">
+    <span class="etichetta chiara rv">Cosa ottiene una Farmacia Partner</span>
+    <h2 class="rv">Non visibilità generica. Visibilità davanti a chi è già in target.</h2>
+    <div class="vgrid">
+      <div class="vcard rv"><h3>Visibilità qualificata</h3><p>Presenza in un portale verticale e storico, frequentato da utenti realmente interessati al mondo capelli — non traffico generico da comprare a caro prezzo.</p></div>
+      <div class="vcard rv"><h3>Richieste profilate</h3><p>Contatti da utenti interessati a galenici e prodotti tricologici: spesso hanno già una prescrizione o stanno seguendo un percorso medico.</p></div>
+      <div class="vcard rv"><h3>Posizionamento autorevole</h3><p>Non un'inserzione commerciale: sei presentato come partner specializzato. Laboratorio, competenza tecnica ed esperienza vengono valorizzati.</p></div>
+      <div class="vcard rv"><h3>Contenuti educativi</h3><p>Articoli, guide e interviste che spiegano la qualità del tuo laboratorio e creano fiducia — l'asset che nessuna campagna può comprare.</p></div>
+      <div class="vcard rv"><h3>Valore medio cliente in crescita</h3><p>Chi arriva per un galenico diventa nel tempo cliente anche di integratori, shampoo, cosmetici e prodotti post-trapianto.</p></div>
+      <div class="vcard rv"><h3>Supporto digitale completo</h3><p>Se vuoi andare oltre il portale: sito web, landing, campagne, funnel, automazioni ed e-commerce. Un unico interlocutore verticale.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLUSSO ============ -->
+<section class="flusso" id="flusso">
+  <div class="wrap">
+    <span class="etichetta rv">Come funziona</span>
+    <h2 class="rv">Dal dubbio dell'utente al banco della tua farmacia.</h2>
+    <p class="sub rv">Un modello semplice e progressivo, sempre nel pieno rispetto della normativa, della prescrizione medica quando necessaria e del ruolo professionale della farmacia.</p>
+    <div class="timeline">
+      <div class="passo rv"><div class="dot">01</div><div class="tx"><h3>L'utente cerca informazioni</h3><p>Arriva su Calvizie.net o nella community da Google, dal forum o dai social, cercando risposte su terapie, galenici e prodotti.</p></div></div>
+      <div class="passo rv"><div class="dot">02</div><div class="tx"><h3>Incontra i contenuti giusti</h3><p>Guide, articoli e discussioni legati a preparazioni galeniche e percorsi tricologici rispondono ai suoi dubbi e costruiscono fiducia.</p></div></div>
+      <div class="passo rv"><div class="dot">03</div><div class="tx"><h3>Trova la tua farmacia</h3><p>La Farmacia Partner è consigliata e visibile nella sezione dedicata: scheda, laboratorio, zone servite, contatti diretti.</p></div></div>
+      <div class="passo rv"><div class="dot">04</div><div class="tx"><h3>Invia la richiesta</h3><p>Visita la tua pagina o compila il form: la richiesta arriva direttamente a te, che la gestisci con la tua consulenza professionale.</p></div></div>
+      <div class="passo rv"><div class="dot">05</div><div class="tx"><h3>Diventa un cliente. E resta.</h3><p>Prima preparazione, poi i riordini, poi i prodotti complementari. Il valore vero non è nel contatto: è nella relazione che costruisci.</p></div></div>
+    </div>
+    <p class="promessa rv">Non vendiamo promesse. Creiamo un canale verticale, qualificato e coerente con il bisogno dell'utente.</p>
+  </div>
+</section>
+
+<!-- ============ CALCOLATORE ============ -->
+<section class="calc" id="calcolatore">
+  <div class="wrap">
+    <span class="etichetta rv">Quanto può valere</span>
+    <h2 class="rv">Il conto non si fa sul primo ordine. Si fa sul ciclo cliente.</h2>
+    <p class="sub rv">Muovi i cursori o parti dai tre scenari di esempio: il valore di ogni mensilità di richieste dipende da quante ne converti e da quanto dura la relazione con il cliente.</p>
+    <div class="foglio rv">
+      <div class="foglio-testa">
+        <span class="t">Foglio di calcolo · Ciclo cliente</span>
+        <div class="preset" role="group" aria-label="Scenari di esempio">
+          <button type="button" data-p="20,20,50,4">Prudente</button>
+          <button type="button" class="on" data-p="40,25,60,5">Intermedio</button>
+          <button type="button" data-p="80,30,65,6">Avanzato</button>
+        </div>
+      </div>
+      <div class="foglio-corpo">
+        <div class="controlli">
+          <div class="ctrl">
+            <label for="r1">Richieste qualificate al mese <output id="o1">40</output></label>
+            <input type="range" id="r1" min="5" max="120" step="5" value="40">
+            <div class="hint">Contatti che il portale indirizza alla tua farmacia</div>
+          </div>
+          <div class="ctrl">
+            <label for="r2">Conversione al banco <output id="o2">25%</output></label>
+            <input type="range" id="r2" min="10" max="40" step="5" value="25">
+            <div class="hint">Dipende da rapidità di risposta e qualità della consulenza</div>
+          </div>
+          <div class="ctrl">
+            <label for="r3">Valore medio ordine <output id="o3">€ 60</output></label>
+            <input type="range" id="r3" min="30" max="90" step="5" value="60">
+            <div class="hint">Preparazione galenica + eventuali prodotti complementari</div>
+          </div>
+          <div class="ctrl">
+            <label for="r4">Ordini nel ciclo cliente <output id="o4">5</output></label>
+            <input type="range" id="r4" min="1" max="10" step="1" value="5">
+            <div class="hint">Primo acquisto + riordini nei mesi successivi</div>
+          </div>
+        </div>
+        <div class="risultato" aria-live="polite">
+          <div class="ris-riga"><span class="k">Nuovi clienti al mese</span><span class="v" id="v1">10</span></div>
+          <div class="ris-riga"><span class="k">Valore per singolo cliente</span><span class="v" id="v2">€ 300</span></div>
+          <div class="ris-tot">
+            <span class="k">Fatturato potenziale · ciclo cliente</span>
+            <span class="v" id="v3">€ 3.000</span>
+            <p class="nota">generato da una singola mensilità di richieste</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="disclaimer rv">Esempi indicativi, non garanzie di risultato. Il ritorno reale dipende da rapidità di risposta, qualità della consulenza, pricing, capacità produttiva del laboratorio, logistica e continuità del percorso. Ma una cosa è chiara: <strong>un cliente tricologico non è quasi mai un cliente occasionale. È un cliente ricorrente.</strong></p>
+    <div class="oltre rv">
+      <div class="pi"><strong>+ Integratori</strong>acquisti complementari ricorrenti</div>
+      <div class="pi"><strong>+ Shampoo e cosmetici</strong>specifici per il percorso</div>
+      <div class="pi"><strong>+ Post-trapianto</strong>bundle e prodotti dedicati</div>
+      <div class="pi"><strong>+ Passaparola</strong>nuovi contatti dai clienti soddisfatti</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIANI ============ -->
+<section class="piani" id="piani">
+  <div class="wrap">
+    <span class="etichetta rv">La proposta di partnership</span>
+    <h2 class="rv">Si parte in modo sostenibile. Si cresce quando i numeri lo dicono.</h2>
+    <p class="sub rv">Cinque livelli di collaborazione: dai primi tre piani sul portale, fino ai progetti su sito web, campagne ed e-commerce. Ogni piano include tutto quello del piano precedente.</p>
+
+    <div class="griglia-piani">
+      <div class="piano rv">
+        <span class="step">Piano 1</span>
+        <h3>Farmacia Partner</h3>
+        <p class="per">Per chi vuole entrare nell'ecosistema e testare il potenziale della partnership.</p>
+        <div class="prezzo">€ 99 <small>/mese</small></div>
+        <ul>
+          <li>Scheda farmacia su Calvizie.net</li>
+          <li>Descrizione dei servizi galenici e tricologici</li>
+          <li>Presenza nella sezione Farmacie Partner</li>
+          <li>Link a sito e contatti diretti</li>
+          <li>Modulo base di richiesta informazioni</li>
+          <li>Richieste organiche dal portale</li>
+          <li>Report periodico delle interazioni</li>
+        </ul>
+        <a class="btn scuro" href="#call">Parti da qui</a>
+      </div>
+
+      <div class="piano top rv">
+        <span class="step">Piano 2</span>
+        <h3>Partner Growth</h3>
+        <p class="per">Per chi vuole più visibilità e un lavoro strutturato sulle richieste.</p>
+        <div class="prezzo">€ 299 <small>/mese</small></div>
+        <ul>
+          <li class="plus">Tutto il Piano 1, più:</li>
+          <li>Posizione in evidenza nella sezione dedicata</li>
+          <li>Landing page dedicata alla farmacia</li>
+          <li>Form di richiesta profilato</li>
+          <li>1 contenuto editoriale dedicato</li>
+          <li>CTA inserite in contenuti coerenti</li>
+          <li>Report mensile dei contatti</li>
+          <li>Supporto sul messaggio commerciale</li>
+        </ul>
+        <a class="btn" href="#call">Il più scelto per iniziare</a>
+      </div>
+
+      <div class="piano rv">
+        <span class="step">Piano 3</span>
+        <h3>Partner Premium</h3>
+        <p class="per">Per chi vuole un progetto aggressivo di acquisizione richieste e lead generation.</p>
+        <div class="prezzo">€ 499 <small>/mese</small></div>
+        <ul>
+          <li class="plus">Tutto il Piano 2, più:</li>
+          <li>Massima visibilità sul portale</li>
+          <li>Contenuti editoriali ricorrenti</li>
+          <li>Funnel dedicato ai galenici tricologici</li>
+          <li>Tracciamento delle conversioni</li>
+          <li>Presenza in newsletter e community</li>
+          <li>Possibilità di semi-esclusiva territoriale</li>
+          <li>Consulenza su conversione e follow-up</li>
+        </ul>
+        <a class="btn scuro" href="#call">Puntiamo sulle richieste</a>
+      </div>
+    </div>
+
+    <div class="griglia-progetti">
+      <div class="progetto rv">
+        <span class="step">Piano 4 · Progetto</span>
+        <h3>Farmacia Tricologica Digitale</h3>
+        <p class="per">Per chi vuole diventare un riferimento online, anche oltre Calvizie.net.</p>
+        <div class="prezzo">Setup da € 1.500 <small>a € 5.000 · gestione € 300–1.000/mese</small></div>
+        <ul>
+          <li>Sito web nuovo o rivisto</li>
+          <li>Landing galenica tricologica</li>
+          <li>SEO locale</li>
+          <li>Google Business Profile</li>
+          <li>Campagne Google Ads e Meta</li>
+          <li>Automazioni email e WhatsApp</li>
+          <li>CRM per gestione richieste</li>
+          <li>Funnel per riordino galenici</li>
+          <li>Strategia contenuti</li>
+          <li>Integrazione e-commerce</li>
+        </ul>
+        <a class="btn" href="#call">Costruiamo il progetto</a>
+      </div>
+      <div class="progetto eco rv">
+        <span class="step">Piano 5 · Collaborazione</span>
+        <h3>E-commerce &amp; Prodotti</h3>
+        <p class="per">Per chi vuole sviluppare anche la vendita di prodotti tricologici e complementari.</p>
+        <div class="prezzo">Accordo su misura <small>· fee, margine da rivendita o revenue share</small></div>
+        <ul>
+          <li>Inserimento prodotti Kmax e Vitaminity</li>
+          <li>Collaborazione con HairShopEurope</li>
+          <li>Vendita online dei prodotti della farmacia</li>
+          <li>Bundle caduta capelli e post-trapianto</li>
+          <li>Affiliazione o dropshipping</li>
+          <li>Revenue share sulle vendite generate</li>
+          <li>Campagne congiunte</li>
+          <li>Sviluppo area prodotti capelli</li>
+        </ul>
+        <a class="btn" href="#call">Valutiamo insieme</a>
+      </div>
+    </div>
+
+    <div class="nota-condizioni rv"><strong>Condizioni e territorialità:</strong> gli investimenti indicati sono indicativi e vengono definiti in proposta personalizzata, in base a zona servita, capacità del laboratorio e obiettivi. Per alcune aree sono disponibili formule di semi-esclusiva territoriale — "Farmacia Partner consigliata per la galenica tricologica" su una città o provincia — e condizioni di favore per i partner fondatori del programma.</div>
+
+    <div class="guida rv">
+      <h3>Quale piano scegliere?</h3>
+      <div class="gtab">
+        <div class="gitem"><div class="q">Vuoi iniziare in modo semplice e testare?</div><div class="a">→ PIANO 1</div></div>
+        <div class="gitem"><div class="q">Vuoi una presenza più forte e valorizzata?</div><div class="a">→ PIANO 2</div></div>
+        <div class="gitem"><div class="q">Vuoi puntare all'acquisizione di richieste?</div><div class="a">→ PIANO 3</div></div>
+        <div class="gitem"><div class="q">Vuoi crescere anche fuori dal portale?</div><div class="a">→ PIANO 4</div></div>
+        <div class="gitem"><div class="q">Vuoi sviluppare la parte prodotto?</div><div class="a">→ PIANO 5</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINALE ============ -->
+<section class="finale" id="call">
+  <div class="wrap fgrid">
+    <div>
+      <span class="etichetta chiara rv">Il prossimo passo</span>
+      <h2 class="rv">L'utente arriva in farmacia alla fine del percorso. <em>Tu puoi esserci dall'inizio.</em></h2>
+      <p class="rv">Il mercato della tricologia è in forte crescita, ma l'utente è confuso: legge forum, confronta esperienze, chiede pareri. Chi è presente nel momento della ricerca vince la fiducia — e il cliente. Il primo passo è una call conoscitiva gratuita, senza impegno: diagnosi prima della vendita, sempre.</p>
+      <a class="btn rv" href="mailto:partner@calvizie.net?subject=Richiesta%20call%20—%20Programma%20Farmacia%20Partner">Richiedi una call gratuita <span class="fr">→</span></a>
+    </div>
+    <div class="agenda rv">
+      <span class="t">Cosa analizziamo nella call · 30 min</span>
+      <ul>
+        <li>Specializzazione della farmacia e capacità del laboratorio</li>
+        <li>Tipologia di preparazioni gestite</li>
+        <li>Zona geografica servita e potenziale locale</li>
+        <li>Presenza online attuale (sito, e-commerce, social)</li>
+        <li>Obiettivi commerciali e priorità</li>
+        <li>Il piano di partnership più adatto per partire</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Calvizie.net · Gruppo Wilco S.r.l. — Ranica (BG) · Proposta commerciale riservata · Gli esempi economici sono indicativi e non costituiscono garanzia di risultato · Ogni attività si svolge nel rispetto della normativa e del ruolo professionale della farmacia</div>
+</footer>
+
+<script>
+// Reveal on scroll
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Counter animato
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io2=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,target=+el.dataset.count,suf=el.dataset.suffix||'';
+  io2.unobserve(el);
+  if(reduce){el.innerHTML=target+'<small>'+suf+'</small>';return}
+  const t0=performance.now(),dur=1400;
+  const tick=t=>{const p=Math.min((t-t0)/dur,1),v=Math.round(target*(1-Math.pow(1-p,3)));
+    el.innerHTML=v+'<small>'+suf+'</small>';if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+})},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>io2.observe(el));
+
+// Calcolatore ciclo cliente
+const R=['r1','r2','r3','r4'].map(id=>document.getElementById(id));
+const O=['o1','o2','o3','o4'].map(id=>document.getElementById(id));
+const fmt=n=>'€ '+n.toLocaleString('it-IT');
+function calcola(){
+  const [ric,conv,ord,n]=R.map(r=>+r.value);
+  O[0].textContent=ric; O[1].textContent=conv+'%'; O[2].textContent=fmt(ord); O[3].textContent=n;
+  const clienti=Math.round(ric*conv/100);
+  const perCliente=ord*n;
+  document.getElementById('v1').textContent=clienti;
+  document.getElementById('v2').textContent=fmt(perCliente);
+  document.getElementById('v3').textContent=fmt(clienti*perCliente);
+}
+R.forEach(r=>r.addEventListener('input',()=>{
+  document.querySelectorAll('.preset button').forEach(b=>b.classList.remove('on'));
+  calcola();
+}));
+document.querySelectorAll('.preset button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.preset button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  b.dataset.p.split(',').forEach((v,i)=>R[i].value=v);
+  calcola();
+}));
+calcola();
+</script>
+</body>
+</html>
